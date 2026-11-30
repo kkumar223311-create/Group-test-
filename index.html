@@ -180,7 +180,7 @@
 
     .setup-alert { background: #fef2f2; border: 1.5px solid #ef4444; border-radius: 12px; padding: 13px; font-size: 13px; color: #991b1b; line-height: 1.55; margin-bottom: 12px; }
 
-    /* CBT QUIZ LAYOUT (Mobile 1-Col -> Desktop TCS iON 2-Col!) */
+    /* CBT QUIZ LAYOUT */
     .cbt-layout { display: flex; flex-direction: column; gap: 10px; }
     .cbt-main { flex: 1; min-width: 0; }
     .cbt-side { width: 100%; }
@@ -240,23 +240,25 @@
     .btn-nav { padding: 12px 8px; background: #1e293b; color: #fff; font-size: 13.5px; }
     .btn-submit { padding: 12px 8px; background: #10b981; color: #fff; font-size: 13.5px; }
 
-    /* TOP 3 PODIUM & TABLES */
-    .podium { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin: 10px 0 15px; padding: 6px 4px 0; }
-    .pod-col { flex: 1; max-width: 155px; text-align: center; border-radius: 12px 12px 6px 6px; padding: 10px 6px; color: #0f172a; }
-    .pod-1 { background: linear-gradient(180deg, #fde047, #f59e0b); min-height: 132px; box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35); }
-    .pod-2 { background: linear-gradient(180deg, #e2e8f0, #94a3b8); min-height: 108px; }
-    .pod-3 { background: linear-gradient(180deg, #fed7aa, #d97706); min-height: 96px; }
-    .pod-medal { font-size: 24px; line-height: 1; margin-bottom: 4px; }
-    .pod-name { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pod-score { font-size: 14.5px; font-weight: 900; margin-top: 3px; color: #1e293b; }
-    .pod-sub { font-size: 11px; font-weight: 700; margin-top: 2px; color: #1e293b; }
-    .pod-date { font-size: 9.5px; font-weight: 600; opacity: 0.82; margin-top: 2px; line-height: 1.25; }
-
+    /* SCORECARD TABLE & QUESTION BREAKDOWN PILLS (NO RANK 1,2,3!) */
     .lb-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; border-radius: 10px; overflow: hidden; }
-    .lb-table th { text-align: left; padding: 8px 6px; background: #e2e8f0; color: #334155; font-size: 11.5px; }
-    .lb-table td { padding: 8px 6px; border-bottom: 1px solid #f1f5f9; font-weight: 600; vertical-align: middle; }
+    .lb-table th { text-align: left; padding: 9px 7px; background: #e2e8f0; color: #334155; font-size: 11.5px; }
+    .lb-table td { padding: 9px 7px; border-bottom: 1px solid #f1f5f9; font-weight: 600; vertical-align: middle; }
     .lb-row-me { background: #dbeafe !important; }
     .lb-subdate { display: block; font-size: 10.5px; font-weight: 500; color: #64748b; margin-top: 2px; }
+
+    .q-stat-wrap { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .q-pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .qp-cor { background: #dcfce7; color: #166534; }
+    .qp-wrg { background: #fee2e2; color: #991b1b; }
+    .qp-skp { background: #f1f5f9; color: #475569; }
 
     /* RESULT & PERFORMANCE DASHBOARD */
     .score-banner { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 11px; }
@@ -281,7 +283,6 @@
     .s-skp { background: #e2e8f0; color: #475569; }
     .s-acc { background: #e0e7ff; color: #3730a3; }
 
-    /* Progress Bars */
     .subj-bar-row { margin-bottom: 12px; }
     .subj-bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
     .bar-track { height: 10px; background: #e2e8f0; border-radius: 20px; overflow: hidden; }
@@ -402,7 +403,7 @@
       </div>
 
       <div class="home-nav-grid">
-        <button class="btn btn-overall" id="uiOverallBtn" onclick="openLeaderboardView('', '')">🏆 ओवरऑल रैंक</button>
+        <button class="btn btn-overall" id="uiOverallBtn" onclick="openLeaderboardView('', '')">🏆 ओवरऑल स्कोरकार्ड</button>
         <button class="btn btn-progress" id="uiProgressBtn" onclick="openProgressScreen()">📊 मेरी प्रोग्रेस</button>
       </div>
 
@@ -413,15 +414,14 @@
       <div class="test-list" id="testList"></div>
 
       <div class="subtle-footer">
-        <span>🔒 Server-Verified CBT v3.0</span>
+        <span>🔒 Server-Verified CBT v3.1</span>
         <button class="secret-gear" onclick="openAdminScreen()" title="Admin">⚙️</button>
       </div>
     </div>
 
-    <!-- ==================== 2. CBT QUIZ SCREEN (Desktop 2-Col / Mobile 1-Col) ==================== -->
+    <!-- ==================== 2. CBT QUIZ SCREEN ==================== -->
     <div id="quizScreen" class="hidden">
       <div class="cbt-layout">
-        <!-- Main Question Panel -->
         <div class="cbt-main">
           <div class="q-card">
             <div class="q-meta">
@@ -444,7 +444,6 @@
           </div>
         </div>
 
-        <!-- Question Palette Sidebar -->
         <div class="cbt-side">
           <div class="palette-toggle-bar" onclick="togglePalette()">
             <span id="paletteStatusText">📋 प्रश्न पैलेट (0/15)</span>
@@ -494,7 +493,7 @@
 
         <div class="grid-2" style="margin-bottom:12px;">
           <button class="btn" id="uiWaBtn" style="padding:11px; background:#22c55e; color:#fff; font-size:13px;" onclick="shareOnWhatsApp()">📲 WhatsApp शेयर</button>
-          <button class="btn" id="uiRefRankBtn" style="padding:11px; background:#f59e0b; color:#fff; font-size:13px;" onclick="loadResultLeaderboard(true)">🔄 रैंक रिफ्रेश</button>
+          <button class="btn" id="uiRefRankBtn" style="padding:11px; background:#f59e0b; color:#fff; font-size:13px;" onclick="loadResultLeaderboard(true)">🔄 स्कोर रिफ्रेश</button>
         </div>
 
         <div class="card-white" id="resultLbCard"></div>
@@ -517,10 +516,10 @@
       </div>
     </div>
 
-    <!-- ==================== 4. STANDALONE LEADERBOARD SCREEN ==================== -->
+    <!-- ==================== 4. STANDALONE SCORECARD SCREEN ==================== -->
     <div id="leaderboardScreen" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
-        <h3 id="lbScreenTitle" style="font-size:16px; color:#0f172a; flex:1;">🏆 Leaderboard</h3>
+        <h3 id="lbScreenTitle" style="font-size:16px; color:#0f172a; flex:1;">🏆 ग्रुप स्कोरकार्ड</h3>
         <button class="btn" style="padding:7px 10px; background:#fef3c7; color:#92400e; font-size:12px;" onclick="refreshStandaloneLeaderboard()">🔄</button>
         <button class="btn" id="uiLbBackBtn" style="padding:7px 12px; background:#e2e8f0; color:#334155; font-size:12.5px;" onclick="goBackToHome()">◀ वापस</button>
       </div>
@@ -551,7 +550,6 @@
       </div>
 
       <div id="adminDashBox" class="hidden">
-        <!-- Publish New Test -->
         <div class="card-white">
           <h4 style="font-size:15px; color:#1e3a8a; margin-bottom:4px;">➕ Publish New Test</h4>
           <p style="font-size:12px; color:#64748b; margin-bottom:8px;">Answer keys server par hidden rahengi + Smart JSON Auto-Fix ON hai!</p>
@@ -596,7 +594,6 @@
           <button class="btn btn-primary" id="publishBtn" style="margin-top:12px;" onclick="publishNewTest()">🚀 Publish Test Live</button>
         </div>
 
-        <!-- Flexible Group Members Manager (Kam/Zyada anytime!) -->
         <div class="card-white">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <h4 style="font-size:14.5px; color:#5b21b6;">👥 Group Members (Fixed Dropdown)</h4>
@@ -610,12 +607,27 @@
           <button class="btn" id="saveMembersBtn" style="width:100%; padding:11px; margin-top:9px; background:#7c3aed; color:#fff; font-size:13.5px;" onclick="saveGroupMembers()">💾 Save Group Members</button>
         </div>
 
-        <!-- Manage Published Tests -->
         <div class="card-white">
           <h4 style="font-size:14.5px; color:#0f172a; margin-bottom:8px;">🗂️ Published Tests Manage Karein</h4>
           <div id="adminManageList"></div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DAILY RANK PIN MODAL (Once Per Day!) ==================== -->
+<div class="modal-overlay hidden" id="rankPinModal">
+  <div class="modal-card" style="text-align:center;">
+    <div class="modal-title" id="uiRankPinTitle">🔐 ग्रुप स्कोरकार्ड PIN</div>
+    <p id="uiRankPinDesc" style="font-size:12.5px; color:#64748b; margin-bottom:12px; line-height:1.45;">
+      दिन में केवल 1 बार यह PIN डालना होगा — इसके बाद आज पूरे दिन बिना PIN के स्कोरकार्ड खुलेगा।
+    </p>
+    <input type="password" id="rankPinInput" class="field-input" placeholder="Rank PIN दर्ज करें..." inputmode="numeric" autocomplete="off" style="text-align:center; font-weight:800; font-size:16px;" />
+    <div id="rankPinErr" style="color:#dc2626; font-size:12.5px; font-weight:700; margin-top:6px;"></div>
+    <div class="grid-2" style="margin-top:14px;">
+      <button class="btn btn-clear" style="padding:12px;" onclick="closeRankPinModal()">रद्द करें</button>
+      <button class="btn btn-submit" id="rankPinVerifyBtn" style="padding:12px;" onclick="verifyDailyRankPin()">🔓 अनलॉक करें</button>
     </div>
   </div>
 </div>
@@ -684,12 +696,13 @@
   // =========================================================================
 
   const SESSION_KEY = "mtb_active_session_v3";
-  const HOME_CACHE_KEY = "mtb_home_cache_v3";
+  const HOME_CACHE_KEY = "mtb_home_cache_v31";
+  const RANK_UNLOCK_DATE_KEY = "mtb_rank_unlock_date_v31";
 
   // 100% BILINGUAL UI DICTIONARY
   const UI = {
     hi: {
-      overallBtn: "🏆 ओवरऑल रैंक",
+      overallBtn: "🏆 ओवरऑल स्कोरकार्ड",
       progressBtn: "📊 मेरी प्रोग्रेस",
       searchPh: "🔍 टेस्ट या विषय खोजें...",
       namePh: "अपना नाम लिखें (जैसे: राहुल)",
@@ -701,7 +714,7 @@
       discardBtn: "🗑️ हटाएं",
       startTest: "▶ टेस्ट शुरू करें",
       reattempt: "🔄 फिर से अभ्यास",
-      rank: "🏆 रैंक",
+      rank: "🏆 स्कोरकार्ड",
       upcoming: "⏳ आगामी",
       closed: "🔒 समय समाप्त",
       liveNow: "🟢 लाइव",
@@ -718,10 +731,10 @@
       backHomeBottom: "🏠 सभी टेस्ट पर वापस जाएं",
       reviewTitle: "📋 विस्तृत हल एवं समीक्षा",
       waShare: "📲 WhatsApp शेयर",
-      refRank: "🔄 रैंक रिफ्रेश",
+      refRank: "🔄 स्कोर रिफ्रेश",
       cor: "सही", wrg: "गलत", skp: "छोड़े", acc: "सटीकता",
       progHeader: "📊 मेरी प्रोग्रेस डैशबोर्ड",
-      overallTitle: "🌟 ओवरऑल ग्रुप लीडरबोर्ड",
+      overallTitle: "🌟 ओवरऑल ग्रुप स्कोरकार्ड",
       cancel: "रद्द करें",
       startNow: "🚀 शुरू करें",
       subModalTitle: "टेस्ट सबमिट करें?",
@@ -736,10 +749,10 @@
       practiceTimeLbl: "⏱ अभ्यास समय सीमा (अपने अनुसार सेट करें):",
       negLbl: "📉 नेगेटिव मार्किंग:",
       gradingWait: "सर्वर पर आपके उत्तर जाँचे जा रहे हैं...",
-      gradingSub: "सुरक्षित परिणाम और रैंक तैयार हो रही है।"
+      gradingSub: "सुरक्षित परिणाम तैयार हो रहा है।"
     },
     en: {
-      overallBtn: "🏆 Overall Rank",
+      overallBtn: "🏆 Overall Scorecard",
       progressBtn: "📊 My Progress",
       searchPh: "🔍 Search Test or Subject...",
       namePh: "Enter Your Name (e.g., Rahul)",
@@ -751,7 +764,7 @@
       discardBtn: "🗑️ Discard",
       startTest: "▶ Start Test",
       reattempt: "🔄 Re-attempt",
-      rank: "🏆 Rank",
+      rank: "🏆 Scorecard",
       upcoming: "⏳ Upcoming",
       closed: "🔒 Window Closed",
       liveNow: "🟢 LIVE",
@@ -768,10 +781,10 @@
       backHomeBottom: "🏠 Back to All Tests",
       reviewTitle: "📋 Final Solutions & Review",
       waShare: "📲 WhatsApp Share",
-      refRank: "🔄 Refresh Rank",
+      refRank: "🔄 Refresh Scores",
       cor: "Correct", wrg: "Wrong", skp: "Skipped", acc: "Accuracy",
       progHeader: "📊 My Progress Dashboard",
-      overallTitle: "🌟 Overall Group Leaderboard",
+      overallTitle: "🌟 Overall Group Scorecard",
       cancel: "Cancel",
       startNow: "🚀 Start Now",
       subModalTitle: "Submit Mock Test?",
@@ -786,7 +799,7 @@
       practiceTimeLbl: "⏱ Practice Time Limit (Customize):",
       negLbl: "📉 Negative Marking:",
       gradingWait: "Grading your answers securely on server...",
-      gradingSub: "Calculating verified score & updating Group Rank."
+      gradingSub: "Calculating verified score..."
     }
   };
 
@@ -847,6 +860,90 @@
     return GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/");
   }
 
+  // ==================== DAILY RANK PIN CHECK (1st time per calendar day in IST!) ====================
+  function getTodayISTDateKey() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date()); // e.g., "2026-11-30"
+    } catch (e) {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+  }
+
+  function isRankUnlockedToday() {
+    try {
+      return localStorage.getItem(RANK_UNLOCK_DATE_KEY) === getTodayISTDateKey();
+    } catch (e) { return false; }
+  }
+
+  function markRankUnlockedToday() {
+    try {
+      localStorage.setItem(RANK_UNLOCK_DATE_KEY, getTodayISTDateKey());
+    } catch (e) {}
+  }
+
+  let pendingRankCallback = null;
+
+  function requireDailyRankPin(callback) {
+    if (isRankUnlockedToday()) {
+      callback();
+      return;
+    }
+    SFX.click();
+    pendingRankCallback = callback;
+    document.getElementById("rankPinInput").value = "";
+    document.getElementById("rankPinErr").textContent = "";
+    document.getElementById("rankPinModal").classList.remove("hidden");
+    setTimeout(() => document.getElementById("rankPinInput").focus(), 100);
+  }
+
+  function closeRankPinModal() {
+    SFX.click();
+    pendingRankCallback = null;
+    document.getElementById("rankPinModal").classList.add("hidden");
+  }
+
+  async function verifyDailyRankPin() {
+    SFX.click();
+    const pin = document.getElementById("rankPinInput").value.trim();
+    const errEl = document.getElementById("rankPinErr");
+    const btn = document.getElementById("rankPinVerifyBtn");
+    if (!pin) { errEl.textContent = "PIN दर्ज करें!"; return; }
+
+    btn.disabled = true;
+    errEl.textContent = "⏳ जाँच हो रही है...";
+
+    try {
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "verifyRankPin", pin }),
+        redirect: "follow"
+      });
+      const data = await res.json();
+      if (data.status === "success") {
+        SFX.finish();
+        markRankUnlockedToday();
+        document.getElementById("rankPinModal").classList.add("hidden");
+        const cb = pendingRankCallback;
+        pendingRankCallback = null;
+        if (cb) cb();
+      } else {
+        SFX.warn();
+        errEl.textContent = "❌ " + (data.message || "गलत PIN!");
+      }
+    } catch (e) {
+      errEl.textContent = "❌ कनेक्शन त्रुटि। इंटरनेट चेक करें।";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   // Global State
   let currentLang = "hi";
   let allTests = [];
@@ -877,6 +974,7 @@
   let currentReviewFilter = "all";
   let pendingSubmitPayload = null;
   let lastGradedResult = null;
+  let lastSubmittedTestLb = [];
 
   // Admin State
   let verifiedAdminPin = "";
@@ -929,7 +1027,10 @@
     renderStudentSelector();
     if (!document.getElementById("homeScreen").classList.contains("hidden")) renderTestList();
     if (!document.getElementById("quizScreen").classList.contains("hidden")) loadQuestion(currentIdx);
-    if (!document.getElementById("resultScreen").classList.contains("hidden") && lastGradedResult) renderReview(currentReviewFilter, null);
+    if (!document.getElementById("resultScreen").classList.contains("hidden") && lastGradedResult) {
+      renderResultLeaderboardBox();
+      renderReview(currentReviewFilter, null);
+    }
     if (!document.getElementById("progressScreen").classList.contains("hidden")) renderProgressDashboard();
   }
 
@@ -1101,7 +1202,12 @@
     const submitMod = document.getElementById("submitModal");
     const exitMod = document.getElementById("exitQuizModal");
     const launchMod = document.getElementById("launchModal");
+    const rankPinMod = document.getElementById("rankPinModal");
 
+    if (!rankPinMod.classList.contains("hidden")) {
+      rankPinMod.classList.add("hidden");
+      return;
+    }
     if (!submitMod.classList.contains("hidden")) {
       submitMod.classList.add("hidden");
       history.pushState({ view: "quizScreen" }, "", "#quiz");
@@ -1304,965 +1410,4 @@
     filtered.forEach(t => {
       const att = attemptedMap[t.testId];
       const isDone = !!att;
-      const negTxt = t.negMark === "0" ? "No Neg" : t.negMark;
-      const niceDate = cleanIndianDate(t.createdAt);
-      const sched = getScheduleStatus(t, isDone);
-
-      let schedHtml = "";
-      if (t.startLabel || t.endLabel) {
-        schedHtml = `<div class="tc-sched">⏰ ${t.startLabel ? `Start: ${esc(t.startLabel)}` : ""} ${t.endLabel ? `| End: ${esc(t.endLabel)}` : ""}</div>`;
-      }
-
-      let actionBtnHtml = "";
-      if (sched.locked) {
-        actionBtnHtml = `<button class="btn btn-clear" disabled style="padding:10px 8px; font-size:12.5px;">${sched.state === "upcoming" ? T("upcoming") : T("closed")}</button>`;
-      } else {
-        actionBtnHtml = `<button class="btn ${isDone ? 'btn-reattempt-tc' : 'btn-start-tc'}" onclick="openLaunchModal('${esc(t.testId)}')">${isDone ? T("reattempt") : T("startTest")}</button>`;
-      }
-
-      const card = document.createElement("div");
-      card.className = "test-card";
-      card.innerHTML = `
-        <div>
-          <div class="tc-top">
-            <span class="tc-subject">${esc(t.subject)} • ${esc(niceDate)}</span>
-            <div style="display:flex; gap:4px; align-items:center;">
-              ${sched.badge}
-              ${isDone ? `<span class="tc-badge-done">✅ ${att.score}/${att.total}</span>` : `<span class="tc-badge-new">🆕 NEW</span>`}
-            </div>
-          </div>
-          <div class="tc-title">${esc(t.testName)}</div>
-          <div class="tc-meta">📝 ${t.qCount} Qs • ⏱ ${t.defaultMin} Min • 📉 ${esc(negTxt)}</div>
-          ${schedHtml}
-        </div>
-        <div class="tc-btns-2">
-          ${actionBtnHtml}
-          <button class="btn btn-rank-tc" onclick="openLeaderboardView('${esc(t.testId)}', '${esc(t.testName)}')">${T("rank")}</button>
-        </div>
-      `;
-      listEl.appendChild(card);
-    });
-  }
-
-  // ==================== LAUNCH & SECURE CBT QUIZ ====================
-  function openLaunchModal(testId) {
-    SFX.click();
-    const nm = getStudentName();
-    if (!nm) {
-      SFX.warn();
-      alert(officialStudents.length > 0
-        ? (currentLang === "hi" ? "⚠️ पहले ऊपर ड्रॉपडाउन से अपना नाम चुनें!" : "⚠️ Please select your name from the dropdown first!")
-        : (currentLang === "hi" ? "⚠️ पहले ऊपर बॉक्स में अपना नाम लिखें!" : "⚠️ Please enter your name first!"));
-      return;
-    }
-    setSavedStudentName(nm);
-
-    const t = allTests.find(x => x.testId === testId);
-    if (!t) return;
-    pendingLaunchTest = t;
-
-    const isFirstAttempt = !attemptedMap[t.testId];
-    document.getElementById("launchTitle").textContent = t.testName;
-    document.getElementById("launchMeta").textContent = `👤 ${nm} • 📝 ${t.qCount} Questions • ${t.subject}`;
-
-    const pill = document.getElementById("launchModePill");
-    const minInp = document.getElementById("launchMinInput");
-    const negSel = document.getElementById("launchNegSelect");
-    const chips = document.querySelectorAll("#launchTimeChips .chip");
-    const tLabel = document.getElementById("launchTimeLabel");
-
-    minInp.value = t.defaultMin;
-    negSel.value = t.negMark;
-
-    if (isFirstAttempt) {
-      pill.className = "mode-pill mode-official";
-      pill.textContent = T("officialPill");
-      tLabel.textContent = T("officialTimeLbl");
-      minInp.disabled = true; negSel.disabled = true;
-      chips.forEach(c => c.disabled = true);
-    } else {
-      pill.className = "mode-pill mode-practice";
-      pill.textContent = T("practicePill");
-      tLabel.textContent = T("practiceTimeLbl");
-      minInp.disabled = false; negSel.disabled = false;
-      chips.forEach(c => c.disabled = false);
-    }
-
-    history.pushState({ view: "launchModal" }, "", "#launch");
-    document.getElementById("launchModal").classList.remove("hidden");
-  }
-
-  function setLaunchTime(mins) { SFX.click(); document.getElementById("launchMinInput").value = mins; }
-  function closeLaunchModalByBtn() {
-    SFX.click();
-    if (history.state && history.state.view === "launchModal") history.back();
-    else document.getElementById("launchModal").classList.add("hidden");
-  }
-
-  function shuffleArray(arr) {
-    const c = arr.slice();
-    for (let i = c.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [c[i], c[j]] = [c[j], c[i]];
-    }
-    return c;
-  }
-
-  // SAFE CACHE: Only stores answer-FREE stripped questions from server!
-  async function fetchSafeQuestions(testId, stuName) {
-    const cacheKey = "mtb_qcache_v3_" + testId;
-    const tMeta = allTests.find(x => x.testId === testId);
-    const hasSchedule = tMeta && (Number(tMeta.startMs) > 0 || Number(tMeta.endMs) > 0);
-
-    if (!hasSchedule) {
-      try {
-        const cached = localStorage.getItem(cacheKey);
-        if (cached) return JSON.parse(cached);
-      } catch (e) {}
-    }
-
-    const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getTest&testId=${encodeURIComponent(testId)}&studentName=${encodeURIComponent(stuName)}`, { redirect: "follow" });
-    const data = await res.json();
-    if (data.status !== "success") throw new Error(data.message);
-    try { localStorage.setItem(cacheKey, JSON.stringify(data.test)); } catch (e) {}
-    return data.test;
-  }
-
-  async function confirmStartTest() {
-    if (!pendingLaunchTest) return;
-    const isFirstAttempt = !attemptedMap[pendingLaunchTest.testId];
-    let mins = isFirstAttempt ? pendingLaunchTest.defaultMin : parseInt(document.getElementById("launchMinInput").value, 10);
-    if (isNaN(mins) || mins < 1) mins = pendingLaunchTest.defaultMin || 10;
-    if (mins > 180) mins = 180;
-    negMarkLabel = isFirstAttempt ? pendingLaunchTest.negMark : document.getElementById("launchNegSelect").value;
-
-    document.getElementById("launchModal").classList.add("hidden");
-    SFX.finish();
-
-    history.replaceState({ view: "quizScreen" }, "", "#quiz");
-    showOnlyScreen("quizScreen");
-    document.getElementById("qText").textContent = currentLang === "hi" ? "⏳ प्रश्न लोड हो रहे हैं..." : "⏳ Loading questions...";
-    document.getElementById("optionsList").innerHTML = "";
-    document.getElementById("paletteGrid").innerHTML = "";
-
-    try {
-      const testObj = await fetchSafeQuestions(pendingLaunchTest.testId, getStudentName());
-      currentTestMeta = testObj;
-
-      // Shuffle questions & options while preserving original qid + origOptMap for Server Grading!
-      activeQuestions = shuffleArray(testObj.questions).map(q => {
-        const pairs = [0, 1, 2, 3].map(origOptIdx => ({
-          origOptIdx,
-          en: (q.optionsEn && q.optionsEn[origOptIdx]) || "",
-          hi: (q.optionsHi && q.optionsHi[origOptIdx]) || ""
-        }));
-        const sh = shuffleArray(pairs);
-        return {
-          qid: q.qid,
-          pyq: q.pyq || "Important",
-          en: q.en || "",
-          hi: q.hi || "",
-          optionsEn: sh.map(p => p.en),
-          optionsHi: sh.map(p => p.hi),
-          origOptMap: sh.map(p => p.origOptIdx),
-          answer: null, // Populated ONLY by server AFTER submit!
-          expEn: "",
-          expHi: ""
-        };
-      });
-
-      currentIdx = 0;
-      userAnswers = new Array(activeQuestions.length).fill(null);
-      visited = new Array(activeQuestions.length).fill(false);
-      markedReview = new Array(activeQuestions.length).fill(false);
-      tabSwitches = 0;
-      totalAllocatedSec = mins * 60;
-      timeLeft = totalAllocatedSec;
-      quizRunning = true;
-
-      const tDisp = document.getElementById("timerDisplay");
-      tDisp.classList.remove("hidden", "danger");
-      persistQuizProgress();
-      startTimer();
-      loadQuestion(0);
-    } catch (err) {
-      alert("❌ " + err.message);
-      goBackToHome();
-    }
-  }
-
-  function startTimer() {
-    clearInterval(timerInterval);
-    document.getElementById("timerDisplay").textContent = `⏱ ${formatMMSS(timeLeft)}`;
-    timerInterval = setInterval(() => {
-      timeLeft--;
-      document.getElementById("timerDisplay").textContent = `⏱ ${formatMMSS(timeLeft)}`;
-      if (timeLeft % 5 === 0) persistQuizProgress();
-      if (timeLeft <= 60 && timeLeft > 0) {
-        document.getElementById("timerDisplay").classList.add("danger");
-        if (timeLeft <= 10) SFX.warn();
-      }
-      if (timeLeft <= 0) { clearInterval(timerInterval); submitTest(); }
-    }, 1000);
-  }
-
-  function togglePalette() {
-    if (window.innerWidth >= 820) return;
-    SFX.click();
-    paletteOpen = !paletteOpen;
-    document.getElementById("paletteDrawer").classList.toggle("hidden", !paletteOpen);
-    document.getElementById("paletteArrow").textContent = paletteOpen ? "▲ Hide" : "▼ Show";
-  }
-
-  function renderPalette() {
-    const grid = document.getElementById("paletteGrid");
-    grid.innerHTML = "";
-    let ansCount = 0;
-    activeQuestions.forEach((_, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "p-btn";
-      btn.textContent = idx + 1;
-      const isAns = userAnswers[idx] !== null;
-      const isRev = markedReview[idx];
-      if (isAns) ansCount++;
-      if (isAns && isRev) btn.classList.add("answered-review");
-      else if (isRev) btn.classList.add("review");
-      else if (isAns) btn.classList.add("answered");
-      else if (visited[idx]) btn.classList.add("visited");
-      if (idx === currentIdx) btn.classList.add("current");
-      btn.onclick = () => { SFX.click(); loadQuestion(idx); };
-      grid.appendChild(btn);
-    });
-    document.getElementById("paletteStatusText").textContent = `${T("palette")} (${ansCount}/${activeQuestions.length})`;
-  }
-
-  function loadQuestion(idx) {
-    currentIdx = idx;
-    visited[idx] = true;
-    const q = activeQuestions[idx];
-    const isHi = currentLang === "hi";
-
-    document.getElementById("qNumLabel").textContent = isHi
-      ? `प्रश्न ${idx + 1} / ${activeQuestions.length}`
-      : `Question ${idx + 1} / ${activeQuestions.length}`;
-    document.getElementById("pyqTag").textContent = q.pyq;
-    document.getElementById("qText").textContent = isHi ? q.hi : q.en;
-
-    const optionsList = document.getElementById("optionsList");
-    optionsList.innerHTML = "";
-    const keys = ["A", "B", "C", "D"];
-    const opts = isHi ? q.optionsHi : q.optionsEn;
-
-    opts.forEach((opt, i) => {
-      const btn = document.createElement("button");
-      btn.className = "opt-btn" + (userAnswers[idx] === i ? " selected" : "");
-      btn.innerHTML = `<span class="opt-key">${keys[i]}</span><span>${esc(opt)}</span>`;
-      btn.onclick = () => { SFX.select(); userAnswers[idx] = i; persistQuizProgress(); loadQuestion(idx); };
-      optionsList.appendChild(btn);
-    });
-
-    document.getElementById("clearBtn").textContent = T("clearAns");
-    const revBtn = document.getElementById("reviewBtn");
-    revBtn.classList.toggle("active", markedReview[idx]);
-    revBtn.textContent = markedReview[idx] ? T("markedRev") : T("markRev");
-
-    document.getElementById("prevBtn").disabled = idx === 0;
-    document.getElementById("nextBtn").disabled = idx === activeQuestions.length - 1;
-    renderPalette();
-    persistQuizProgress();
-  }
-
-  function clearResponse() { SFX.click(); userAnswers[currentIdx] = null; loadQuestion(currentIdx); }
-  function toggleMarkReview() { SFX.review(); markedReview[currentIdx] = !markedReview[currentIdx]; loadQuestion(currentIdx); }
-  function goPrev() { if (currentIdx > 0) { SFX.click(); loadQuestion(currentIdx - 1); } }
-  function goNext() { if (currentIdx < activeQuestions.length - 1) { SFX.click(); loadQuestion(currentIdx + 1); } }
-
-  function openExitQuizModal() { SFX.warn(); document.getElementById("exitQuizModal").classList.remove("hidden"); }
-  function closeExitQuizModal() { SFX.click(); document.getElementById("exitQuizModal").classList.add("hidden"); }
-  function confirmPauseAndExit() {
-    SFX.click(); persistQuizProgress(); clearInterval(timerInterval); quizRunning = false;
-    document.getElementById("exitQuizModal").classList.add("hidden");
-    goBackToHome();
-  }
-
-  function openSubmitModal() {
-    SFX.click();
-    let ans = 0, unans = 0, rev = 0;
-    for (let i = 0; i < activeQuestions.length; i++) {
-      if (userAnswers[i] !== null) ans++; else unans++;
-      if (markedReview[i]) rev++;
-    }
-    document.getElementById("modalSummary").innerHTML = `
-      👤 <strong>${currentLang === "hi" ? "नाम" : "Name"}:</strong> ${esc(getStudentName())}<br>
-      ✅ <strong>${T("legAns")}:</strong> ${ans}<br>
-      ⚪ <strong>${T("legSkp")}:</strong> ${unans}<br>
-      ⭐ <strong>${T("legRev")}:</strong> ${rev}
-    `;
-    document.getElementById("submitModal").classList.remove("hidden");
-  }
-  function closeSubmitModal() { SFX.click(); document.getElementById("submitModal").classList.add("hidden"); }
-
-  // ==================== 100% SERVER-SIDE GRADING SUBMIT ====================
-  function submitTest() {
-    clearInterval(timerInterval);
-    quizRunning = false;
-    SFX.finish();
-
-    document.getElementById("submitModal").classList.add("hidden");
-    document.getElementById("exitQuizModal").classList.add("hidden");
-    history.replaceState({ view: "resultScreen" }, "", "#result");
-    showOnlyScreen("resultScreen");
-
-    // Map each displayed selection back to its original option index using origOptMap
-    const responses = activeQuestions.map((q, idx) => ({
-      qid: q.qid,
-      selected: userAnswers[idx] === null ? null : q.origOptMap[userAnswers[idx]]
-    }));
-
-    const timeTakenSec = Math.max(1, totalAllocatedSec - timeLeft);
-    pendingSubmitPayload = {
-      action: "submitResult",
-      testId: currentTestMeta.testId,
-      studentName: getStudentName(),
-      responses: responses,
-      negMark: negMarkLabel,
-      timeSec: timeTakenSec,
-      tabSwitches: tabSwitches
-    };
-
-    sendSubmissionToServer();
-  }
-
-  async function sendSubmissionToServer() {
-    if (!pendingSubmitPayload) return;
-    const waitBox = document.getElementById("gradingWaitBox");
-    const resWrap = document.getElementById("resultContentWrap");
-    const retryBtn = document.getElementById("retrySubmitBtn");
-
-    waitBox.classList.remove("hidden");
-    resWrap.classList.add("hidden");
-    retryBtn.classList.add("hidden");
-    document.getElementById("gradingWaitText").textContent = T("gradingWait");
-    document.getElementById("gradingWaitSub").textContent = T("gradingSub");
-
-    try {
-      const res = await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(pendingSubmitPayload),
-        redirect: "follow"
-      });
-      const data = await res.json();
-      if (data.status !== "success") throw new Error(data.message || "Server grading failed");
-
-      // Server confirmed & graded -> safe to clear saved session!
-      clearSavedSession();
-      needsHomeRefresh = true;
-      lastGradedResult = data.graded;
-      negMarkLabel = data.graded.negMarkUsed;
-
-      // Map verified Answer Key & Explanations from Server back onto activeQuestions!
-      const keyByQid = {};
-      (data.answerKey || []).forEach(k => { keyByQid[Number(k.qid)] = k; });
-      activeQuestions.forEach(q => {
-        const k = keyByQid[Number(q.qid)];
-        if (k) {
-          q.answer = q.origOptMap.indexOf(Number(k.answer));
-          q.expEn = k.expEn || "";
-          q.expHi = k.expHi || "";
-        }
-      });
-
-      const g = data.graded;
-      markLocalAttempted(g.studentName, currentTestMeta.testId, g.netScore, g.totalQ);
-      if (data.allLeaderboards) cachedAllLeaderboards = data.allLeaderboards;
-      if (data.overallLeaderboard) cachedOverallLeaderboard = data.overallLeaderboard;
-      saveHomeCache();
-
-      waitBox.classList.add("hidden");
-      resWrap.classList.remove("hidden");
-
-      document.getElementById("resTestTitle").textContent = g.testName;
-      document.getElementById("netScoreDisplay").textContent = `${g.netScore} / ${g.totalQ}`;
-      document.getElementById("resStudentMeta").textContent =
-        `👤 ${g.studentName}` + (g.tabSwitches > 0 ? ` • 👀 Switches: ${g.tabSwitches}` : " • ✨ Clean Attempt");
-
-      document.getElementById("resTimeStrip").textContent = `⏱ ${g.timeText}`;
-      document.getElementById("resSpeedStrip").textContent = `⚡ ${g.avgSecPerQ}s / Q`;
-      document.getElementById("resNegStrip").textContent = `📉 -${g.negDeducted} (${g.negMarkUsed})`;
-
-      document.getElementById("resCorrect").textContent = g.correct;
-      document.getElementById("resWrong").textContent = g.wrong;
-      document.getElementById("resSkipped").textContent = g.skipped;
-      document.getElementById("resAcc").textContent = `${g.accuracy}%`;
-
-      const stEl = document.getElementById("syncStatus");
-      stEl.className = "sync-status ok";
-      stEl.textContent = data.attemptLabel === "1st Attempt"
-        ? "🛡️ Server Verified! (Official 1st Attempt — Rank Updated)"
-        : `🛡️ Server Verified! (${data.attemptLabel} — Leaderboard par 1st Attempt safe hai)`;
-
-      const lbCard = document.getElementById("resultLbCard");
-      lbCard.innerHTML = `<h4 style="font-size:15px; margin-bottom:4px;">🏆 ${currentLang === "hi" ? "इस टेस्ट का ग्रुप लीडरबोर्ड" : "This Test Group Leaderboard"}</h4>` +
-        buildPodiumAndTableHtml(data.testLeaderboard || [], false);
-
-      const tabs = document.querySelectorAll("#filterTabs .f-tab");
-      tabs[0].textContent = `${currentLang === "hi" ? "सभी" : "All"} (${g.totalQ})`;
-      tabs[1].textContent = `✅ ${T("cor")} (${g.correct})`;
-      tabs[2].textContent = `❌ ${T("wrg")} (${g.wrong})`;
-      tabs[3].textContent = `⚪ ${T("skp")} (${g.skipped})`;
-      renderReview("all", tabs[0]);
-
-    } catch (err) {
-      SFX.warn();
-      document.getElementById("gradingWaitText").textContent = "⚠️ नेटवर्क या सर्वर त्रुटि (Submit Failed)";
-      document.getElementById("gradingWaitSub").textContent = err.message + " — आपके उत्तर सुरक्षित हैं, नीचे Retry दबाएं!";
-      retryBtn.classList.remove("hidden");
-    }
-  }
-
-  function shareOnWhatsApp() {
-    if (!lastGradedResult) return;
-    SFX.click();
-    const r = lastGradedResult;
-    const msg =
-      `📘 *${r.testName}* (Server Verified)\n👤 *Name:* ${r.studentName}\n🏆 *Net Score:* ${r.netScore} / ${r.totalQ}\n` +
-      `✅ Correct: ${r.correct} | ❌ Wrong: ${r.wrong} | ⚪ Skip: ${r.skipped}\n` +
-      `🎯 Accuracy: ${r.accuracy}% | ⏱ Time: ${r.timeText} | ⚡ ${r.avgSecPerQ}s/Q` +
-      (r.tabSwitches > 0 ? `\n👀 Tab Switches: ${r.tabSwitches}` : "");
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
-  }
-
-  function renderReview(filter, tabBtn) {
-    currentReviewFilter = filter;
-    if (tabBtn) {
-      document.querySelectorAll("#filterTabs .f-tab").forEach(t => t.classList.remove("active"));
-      tabBtn.classList.add("active");
-    }
-    const isHi = currentLang === "hi";
-    const list = document.getElementById("reviewList");
-    list.innerHTML = "";
-    const keys = ["A", "B", "C", "D"];
-    let count = 0;
-
-    activeQuestions.forEach((q, idx) => {
-      const uAns = userAnswers[idx];
-      let status = "skipped";
-      if (uAns !== null) status = uAns === q.answer ? "correct" : "wrong";
-      if (filter !== "all" && filter !== status) return;
-      count++;
-
-      const pillText = status === "correct"
-        ? `✅ ${T("cor")} (+1)`
-        : status === "wrong"
-          ? `❌ ${T("wrg")} (${negMarkLabel === "0" ? "0" : negMarkLabel})`
-          : `⚪ ${T("skp")} (0)`;
-      const opts = isHi ? q.optionsHi : q.optionsEn;
-      let optsHtml = "";
-      opts.forEach((opt, i) => {
-        let cls = "rev-opt", tag = "";
-        if (i === q.answer) { cls += " is-correct"; tag = isHi ? " ✔ (सही)" : " ✔ (Correct)"; }
-        else if (i === uAns && uAns !== q.answer) { cls += " is-user-wrong"; tag = isHi ? " ✖ (आपका)" : " ✖ (Yours)"; }
-        optsHtml += `<div class="${cls}"><strong>${keys[i]}.</strong> ${esc(opt)}${tag}</div>`;
-      });
-
-      const card = document.createElement("div");
-      card.className = "rev-card";
-      card.innerHTML = `
-        <div class="rev-top">
-          <span class="q-num">Q${idx + 1}. ${esc(q.pyq)}</span>
-          <span class="status-pill st-${status}">${pillText}</span>
-        </div>
-        <div class="q-text" style="font-size:14.5px; margin-bottom:7px;">${esc(isHi ? q.hi : q.en)}</div>
-        ${optsHtml}
-        <div class="rev-exp"><strong>💡 ${isHi ? "व्याख्या" : "Explanation"}:</strong> ${esc(isHi ? q.expHi : q.expEn)}</div>
-      `;
-      list.appendChild(card);
-    });
-
-    if (count === 0) list.innerHTML = `<div class="loader-box">${isHi ? "इस श्रेणी में कोई प्रश्न नहीं है।" : "No questions in this category."}</div>`;
-  }
-
-  // ==================== STUDENT PERFORMANCE DASHBOARD (📊 MY PROGRESS) ====================
-  function openProgressScreen() {
-    SFX.click();
-    const nm = getStudentName();
-    if (!nm) {
-      SFX.warn();
-      alert(officialStudents.length > 0
-        ? (currentLang === "hi" ? "⚠️ प्रोग्रेस देखने के लिए पहले अपना नाम चुनें!" : "⚠️ Please select your name first!")
-        : (currentLang === "hi" ? "⚠️ पहले अपना नाम लिखकर सेव करें!" : "⚠️ Please enter & save your name first!"));
-      return;
-    }
-    history.pushState({ view: "progressScreen" }, "", "#progress");
-    showOnlyScreen("progressScreen");
-    renderProgressDashboard();
-  }
-
-  function renderProgressDashboard() {
-    const box = document.getElementById("progressContent");
-    const nm = getStudentName();
-    const nmLower = nm.toLowerCase();
-    const isHi = currentLang === "hi";
-
-    // Build testId -> meta map
-    const testMetaMap = {};
-    allTests.forEach(t => { testMetaMap[t.testId] = t; });
-
-    // Gather all 1st attempts by this student across all tests
-    const myTests = [];
-    const subjStats = {};
-
-    Object.keys(cachedAllLeaderboards).forEach(tid => {
-      const lb = cachedAllLeaderboards[tid] || [];
-      const rankIdx = lb.findIndex(u => u.name.toLowerCase() === nmLower);
-      if (rankIdx === -1) return;
-      const u = lb[rankIdx];
-      const meta = testMetaMap[tid] || { testName: tid, subject: "General" };
-      const pct = u.total > 0 ? Math.max(0, Math.round((u.score / u.total) * 100)) : 0;
-      const accNum = parseInt(String(u.accuracy).replace("%", ""), 10) || 0;
-      const attemptedQ = (u.correct || 0) + (u.wrong || 0);
-
-      myTests.push({
-        testName: meta.testName,
-        subject: meta.subject,
-        score: u.score,
-        total: u.total,
-        pct,
-        accuracy: accNum,
-        rank: rankIdx + 1,
-        outOf: lb.length,
-        timeSec: u.timeSec || 0,
-        timeText: u.timeText || formatDurationLabel(u.timeSec),
-        submittedAt: u.submittedAt || "",
-        attemptedQ
-      });
-
-      const sub = meta.subject || "General";
-      if (!subjStats[sub]) subjStats[sub] = { subject: sub, score: 0, total: 0, accSum: 0, count: 0 };
-      subjStats[sub].score += u.score;
-      subjStats[sub].total += u.total;
-      subjStats[sub].accSum += accNum;
-      subjStats[sub].count += 1;
-    });
-
-    if (myTests.length === 0) {
-      box.innerHTML = `<div class="card-white"><div class="loader-box">📭 ${isHi
-        ? `${esc(nm)} ने अभी तक कोई टेस्ट सबमिट नहीं किया है। पहला टेस्ट देते ही आपकी पूरी रिपोर्ट यहाँ दिखेगी!`
-        : `${esc(nm)} hasn't completed any test yet. Complete your first test to see analytics here!`}</div></div>`;
-      return;
-    }
-
-    // Overall KPIs
-    const totalScore = myTests.reduce((a, b) => a + b.score, 0);
-    const totalMax = myTests.reduce((a, b) => a + b.total, 0);
-    const overallPct = totalMax > 0 ? Number(((totalScore / totalMax) * 100).toFixed(1)) : 0;
-    const avgAcc = Math.round(myTests.reduce((a, b) => a + b.accuracy, 0) / myTests.length);
-    const totalTime = myTests.reduce((a, b) => a + b.timeSec, 0);
-    const totalAttemptedQ = myTests.reduce((a, b) => a + b.attemptedQ, 0);
-    const avgSpeed = totalAttemptedQ > 0 ? Math.round(totalTime / totalAttemptedQ) : 0;
-
-    // Subject breakdown sorted best -> worst
-    const subjArr = Object.values(subjStats).map(s => ({
-      subject: s.subject,
-      count: s.count,
-      score: Number(s.score.toFixed(2)),
-      total: s.total,
-      pct: s.total > 0 ? Math.max(0, Math.round((s.score / s.total) * 100)) : 0,
-      avgAcc: Math.round(s.accSum / s.count)
-    })).sort((a, b) => b.pct - a.pct);
-
-    const strongest = subjArr[0];
-    const weakest = subjArr[subjArr.length - 1];
-
-    let subjBarsHtml = "";
-    subjArr.forEach(s => {
-      const color = s.pct >= 70 ? "#10b981" : s.pct >= 45 ? "#f59e0b" : "#ef4444";
-      subjBarsHtml += `
-        <div class="subj-bar-row">
-          <div class="subj-bar-head">
-            <span>${esc(s.subject)} (${s.count} ${isHi ? "टेस्ट" : "Tests"})</span>
-            <span style="color:${color};">${s.score}/${s.total} (${s.pct}% • Acc ${s.avgAcc}%)</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, s.pct)}%; background:${color};"></div></div>
-        </div>
-      `;
-    });
-
-    let histRows = "";
-    myTests.slice().reverse().forEach(m => {
-      histRows += `
-        <tr>
-          <td><strong>${esc(m.testName)}</strong><span class="lb-subdate">${esc(m.subject)} • ${esc(m.submittedAt)}</span></td>
-          <td style="color:#1d4ed8;">${m.score}/${m.total}<span class="lb-subdate">Acc ${m.accuracy}%</span></td>
-          <td>#${m.rank}/${m.outOf}<span class="lb-subdate">⏱ ${esc(m.timeText)}</span></td>
-        </tr>
-      `;
-    });
-
-    box.innerHTML = `
-      <div class="score-banner" style="margin-bottom:12px;">
-        <div class="score-sub">👤 ${esc(nm)} — ${isHi ? "संपूर्ण प्रदर्शन" : "Overall Performance"}</div>
-        <div class="score-big">${overallPct}%</div>
-        <div class="score-sub">${Number(totalScore.toFixed(2))} / ${totalMax} ${isHi ? "कुल अंक" : "Total Marks"}</div>
-      </div>
-
-      <div class="stats-4">
-        <div class="s-box s-acc"><strong>${myTests.length}</strong>${isHi ? "कुल टेस्ट" : "Tests"}</div>
-        <div class="s-box s-cor"><strong>${avgAcc}%</strong>${isHi ? "औसत सटीकता" : "Avg Acc"}</div>
-        <div class="s-box s-skp"><strong>${avgSpeed}s</strong>${isHi ? "गति/प्रश्न" : "Sec/Q"}</div>
-        <div class="s-box" style="background:#fef3c7; color:#92400e;"><strong>${subjArr.length}</strong>${isHi ? "विषय" : "Subjects"}</div>
-      </div>
-
-      ${subjArr.length >= 2 ? `
-        <div class="insight-grid">
-          <div class="insight-card ins-strong">
-            💪 ${isHi ? "सबसे मजबूत विषय" : "Strongest Subject"}
-            <strong>${esc(strongest.subject)} (${strongest.pct}%)</strong>
-          </div>
-          <div class="insight-card ins-weak">
-            ⚠️ ${isHi ? "सुधार की जरूरत (कमजोर)" : "Needs Focus (Weakest)"}
-            <strong>${esc(weakest.subject)} (${weakest.pct}%)</strong>
-          </div>
-        </div>
-      ` : ""}
-
-      <div class="card-white">
-        <h4 style="font-size:14.5px; margin-bottom:11px; color:#0f172a;">📚 ${isHi ? "विषयवार प्रोग्रेस (Subject-wise)" : "Subject-wise Progress"}</h4>
-        ${subjBarsHtml}
-      </div>
-
-      <div class="card-white">
-        <h4 style="font-size:14.5px; margin-bottom:10px; color:#0f172a;">📅 ${isHi ? "पिछले टेस्ट का इतिहास" : "Past Test History"}</h4>
-        <table class="lb-table">
-          <thead><tr><th>${isHi ? "टेस्ट" : "Test"}</th><th>${isHi ? "स्कोर" : "Score"}</th><th>${isHi ? "रैंक" : "Rank"}</th></tr></thead>
-          <tbody>${histRows}</tbody>
-        </table>
-      </div>
-    `;
-  }
-
-  // ==================== INSTANT PODIUM & LEADERBOARDS ====================
-  function buildPodiumAndTableHtml(list, isOverall) {
-    if (!list || list.length === 0) {
-      return `<div class="loader-box">📭 ${currentLang === "hi" ? "अभी तक किसी ने यह टेस्ट सबमिट नहीं किया है।" : "No submissions yet."}</div>`;
-    }
-    const myName = getStudentName().toLowerCase();
-
-    let podiumHtml = `<div class="podium">`;
-    const p1 = list[0], p2 = list[1], p3 = list[2];
-    const fmtScore = u => isOverall ? `${u.totalScore}/${u.maxScore}` : `${u.score}/${u.total}`;
-    const fmtDur = u => isOverall ? `${u.tests} Tests` : `⏱ ${u.timeText || formatDurationLabel(u.timeSec)}`;
-    const fmtDate = u => (!isOverall && u.submittedAt) ? `<div class="pod-date">${esc(u.submittedAt)}</div>` : "";
-
-    if (p2) podiumHtml += `<div class="pod-col pod-2"><div class="pod-medal">🥈</div><div class="pod-name">${esc(p2.name)}</div><div class="pod-score">${fmtScore(p2)}</div><div class="pod-sub">${fmtDur(p2)}</div>${fmtDate(p2)}</div>`;
-    podiumHtml += `<div class="pod-col pod-1"><div class="pod-medal">🥇</div><div class="pod-name">${esc(p1.name)}</div><div class="pod-score">${fmtScore(p1)}</div><div class="pod-sub">${fmtDur(p1)}</div>${fmtDate(p1)}</div>`;
-    if (p3) podiumHtml += `<div class="pod-col pod-3"><div class="pod-medal">🥉</div><div class="pod-name">${esc(p3.name)}</div><div class="pod-score">${fmtScore(p3)}</div><div class="pod-sub">${fmtDur(p3)}</div>${fmtDate(p3)}</div>`;
-    podiumHtml += `</div>`;
-
-    let rowsHtml = "";
-    list.forEach((u, i) => {
-      const rank = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
-      const isMe = myName && u.name.toLowerCase() === myName;
-      if (isOverall) {
-        rowsHtml += `<tr class="${isMe ? 'lb-row-me' : ''}"><td>${rank}</td><td>${esc(u.name)}</td><td style="color:#1d4ed8;">${u.totalScore}/${u.maxScore}</td><td>${u.tests} Tests</td></tr>`;
-      } else {
-        const cheat = u.tabSwitches > 0 ? ` <span title="Tab Switches">👀${u.tabSwitches}</span>` : "";
-        const dur = u.timeText || formatDurationLabel(u.timeSec);
-        const dtLine = u.submittedAt ? `<span class="lb-subdate">${esc(u.submittedAt)}</span>` : "";
-        rowsHtml += `<tr class="${isMe ? 'lb-row-me' : ''}"><td>${rank}</td><td>${esc(u.name)}${cheat}</td><td style="color:#1d4ed8;">${u.score}/${u.total}</td><td>⏱ ${esc(dur)}${dtLine}</td></tr>`;
-      }
-    });
-
-    const isHi = currentLang === "hi";
-    return `
-      ${podiumHtml}
-      <table class="lb-table">
-        <thead><tr><th>${isHi ? "रैंक" : "Rank"}</th><th>${isHi ? "विद्यार्थी" : "Student"}</th><th>${isOverall ? (isHi ? "कुल" : "Total") : (isHi ? "स्कोर" : "Score")}</th><th>${isOverall ? (isHi ? "टेस्ट" : "Tests") : (isHi ? "समय व दिनांक" : "Time & Date")}</th></tr></thead>
-        <tbody>${rowsHtml}</tbody>
-      </table>
-    `;
-  }
-
-  async function loadResultLeaderboard(manual = false) {
-    if (manual) SFX.click();
-    const card = document.getElementById("resultLbCard");
-    if (manual) setSyncBanner(true, "🔄 Refreshing rank...");
-    try {
-      const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=leaderboard&testId=${encodeURIComponent(currentTestMeta.testId)}`, { redirect: "follow" });
-      const data = await res.json();
-      if (data.status !== "success") throw new Error("Failed");
-      if (data.allLeaderboards) cachedAllLeaderboards = data.allLeaderboards;
-      if (data.overallLeaderboard) cachedOverallLeaderboard = data.overallLeaderboard;
-      saveHomeCache();
-      card.innerHTML = `<h4 style="font-size:15px; margin-bottom:4px;">🏆 ${currentLang === "hi" ? "इस टेस्ट का ग्रुप लीडरबोर्ड" : "This Test Group Leaderboard"}</h4>` +
-        buildPodiumAndTableHtml(data.testLeaderboard, false);
-    } catch (e) {
-      if (!cachedAllLeaderboards[currentTestMeta.testId]) card.innerHTML = `<div class="loader-box">❌ Leaderboard load fail.</div>`;
-    } finally { setSyncBanner(false); }
-  }
-
-  function openLeaderboardView(testId, title) {
-    SFX.click();
-    activeStandaloneLbTestId = testId;
-    activeStandaloneLbTitle = title;
-    history.pushState({ view: "leaderboardScreen" }, "", "#leaderboard");
-    showOnlyScreen("leaderboardScreen");
-    document.getElementById("lbScreenTitle").textContent = testId ? `🏆 ${title}` : T("overallTitle");
-
-    const box = document.getElementById("standaloneLbContent");
-    const instantList = testId ? cachedAllLeaderboards[testId] : cachedOverallLeaderboard;
-    if (instantList !== undefined) box.innerHTML = buildPodiumAndTableHtml(instantList, !testId);
-    else box.innerHTML = `<div class="loader-box">⏳ Loading...</div>`;
-
-    refreshStandaloneLeaderboard(true);
-  }
-
-  async function refreshStandaloneLeaderboard(silent = false) {
-    if (!silent) SFX.click();
-    setSyncBanner(true, "🔄 Checking live ranks...");
-    try {
-      const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=leaderboard&testId=${encodeURIComponent(activeStandaloneLbTestId)}`, { redirect: "follow" });
-      const data = await res.json();
-      if (data.status !== "success") throw new Error("Failed");
-      if (data.allLeaderboards) cachedAllLeaderboards = data.allLeaderboards;
-      if (data.overallLeaderboard) cachedOverallLeaderboard = data.overallLeaderboard;
-      saveHomeCache();
-      const list = activeStandaloneLbTestId ? data.testLeaderboard : data.overallLeaderboard;
-      document.getElementById("standaloneLbContent").innerHTML = buildPodiumAndTableHtml(list, !activeStandaloneLbTestId);
-    } catch (e) {
-      if (!silent) alert("❌ Refresh fail. Internet check karein.");
-    } finally { setSyncBanner(false); }
-  }
-
-  // ==================== ADMIN PANEL ====================
-  function openAdminScreen() {
-    SFX.click();
-    lockAdminPanel();
-    history.pushState({ view: "adminScreen" }, "", "#admin");
-    showOnlyScreen("adminScreen");
-    setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
-  }
-
-  function updateLiveMemberCount() {
-    const raw = document.getElementById("adminMembersInput").value;
-    const names = raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
-    const unique = [...new Set(names.map(n => n.toLowerCase()))];
-    document.getElementById("memberCountBadge").textContent = `${unique.length} Members`;
-  }
-
-  async function verifyAdminPin() {
-    SFX.click();
-    const pin = document.getElementById("adminPinInput").value.trim();
-    const errEl = document.getElementById("adminLoginErr");
-    if (!pin) { errEl.textContent = "Password enter karein!"; return; }
-    errEl.textContent = "⏳ Verifying...";
-
-    try {
-      const res = await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "verifyPin", pin }),
-        redirect: "follow"
-      });
-      const data = await res.json();
-      if (data.status === "success") {
-        SFX.finish();
-        verifiedAdminPin = pin;
-        document.getElementById("adminPinInput").value = "";
-        document.getElementById("adminLoginBox").classList.add("hidden");
-        document.getElementById("adminDashBox").classList.remove("hidden");
-        const memList = data.students || officialStudents || [];
-        document.getElementById("adminMembersInput").value = memList.join("\n");
-        updateLiveMemberCount();
-        document.getElementById("membersStatusMsg").textContent = "";
-        renderAdminManageList();
-      } else {
-        SFX.warn();
-        errEl.textContent = "❌ " + (data.message || "Galat Password!");
-      }
-    } catch (e) {
-      errEl.textContent = "❌ Connection error. Google Script URL check karein.";
-    }
-  }
-
-  function cleanAndParseJson(rawText) {
-    let cleaned = rawText.trim();
-    cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
-    const firstB = cleaned.indexOf("[");
-    const lastB = cleaned.lastIndexOf("]");
-    if (firstB !== -1 && lastB !== -1 && lastB > firstB) cleaned = cleaned.substring(firstB, lastB + 1);
-
-    let fixed = "", inStr = false, escNext = false;
-    for (let i = 0; i < cleaned.length; i++) {
-      const ch = cleaned[i];
-      if (inStr) {
-        if (escNext) { fixed += ch; escNext = false; }
-        else if (ch === "\\") { fixed += ch; escNext = true; }
-        else if (ch === '"') { fixed += ch; inStr = false; }
-        else if (ch === "\r") { /* skip */ }
-        else if (ch === "\n" || ch === "\t" || ch.charCodeAt(0) < 32) { fixed += " "; }
-        else { fixed += ch; }
-      } else {
-        if (ch === '"') inStr = true;
-        fixed += ch;
-      }
-    }
-    fixed = fixed.replace(/,\s*([}\]])/g, "$1");
-
-    const parsed = JSON.parse(fixed);
-    if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("JSON ek non-empty Array [ ... ] hona chahiye.");
-    const letterMap = { A: 0, B: 1, C: 2, D: 3 };
-    parsed.forEach((q, idx) => {
-      if (!q.en || !q.hi || !Array.isArray(q.optionsEn) || q.optionsEn.length !== 4 || !Array.isArray(q.optionsHi) || q.optionsHi.length !== 4) {
-        throw new Error(`Question #${idx + 1} me en/hi ya 4 options missing hain.`);
-      }
-      if (typeof q.answer === "string" && letterMap[q.answer.trim().toUpperCase()] !== undefined) {
-        q.answer = letterMap[q.answer.trim().toUpperCase()];
-      }
-      q.answer = Number(q.answer);
-      if (isNaN(q.answer) || q.answer < 0 || q.answer > 3) throw new Error(`Question #${idx + 1} ka answer 0–3 hona chahiye.`);
-    });
-    return parsed;
-  }
-
-  function validateAdminJson() {
-    const raw = document.getElementById("newTestJson").value;
-    const msg = document.getElementById("jsonStatusMsg");
-    if (!raw.trim()) { msg.textContent = ""; return null; }
-    try {
-      const arr = cleanAndParseJson(raw);
-      msg.style.color = "#16a34a";
-      msg.textContent = `✅ Perfect JSON! Total ${arr.length} Bilingual Questions ready hain.`;
-      return arr;
-    } catch (err) {
-      msg.style.color = "#dc2626";
-      msg.textContent = `❌ JSON Error: ${err.message}`;
-      return null;
-    }
-  }
-
-  async function publishNewTest() {
-    const testName = document.getElementById("newTestName").value.trim();
-    const subject = document.getElementById("newTestSubject").value.trim() || "General";
-    const defaultMin = parseInt(document.getElementById("newTestMin").value, 10) || 15;
-    const negMark = document.getElementById("newTestNeg").value;
-    const startVal = document.getElementById("newTestStart").value;
-    const endVal = document.getElementById("newTestEnd").value;
-    const startMs = startVal ? new Date(startVal).getTime() : 0;
-    const endMs = endVal ? new Date(endVal).getTime() : 0;
-    const questions = validateAdminJson();
-
-    if (!testName) { alert("⚠️ Test Name likhein!"); return; }
-    if (!questions) { alert("⚠️ Pehle sahi JSON paste karein!"); return; }
-    if (startMs && endMs && endMs <= startMs) { alert("⚠️ End Time, Start Time ke baad hona chahiye!"); return; }
-
-    const btn = document.getElementById("publishBtn");
-    btn.disabled = true; btn.textContent = "⏳ Publishing Secure Test...";
-
-    try {
-      const res = await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "addTest", pin: verifiedAdminPin,
-          testName, subject, defaultMin, negMark, startMs, endMs, questions
-        }),
-        redirect: "follow"
-      });
-      const data = await res.json();
-      if (data.status === "success") {
-        SFX.finish(); needsHomeRefresh = true;
-        alert(`🎉 "${testName}" safely LIVE ho gaya hai!`);
-        document.getElementById("newTestName").value = "";
-        document.getElementById("newTestStart").value = "";
-        document.getElementById("newTestEnd").value = "";
-        document.getElementById("newTestJson").value = "";
-        document.getElementById("jsonStatusMsg").textContent = "";
-        await fetchHomeData(true);
-        renderAdminManageList();
-      } else throw new Error(data.message);
-    } catch (e) {
-      SFX.warn(); alert("❌ Publish fail: " + e.message);
-    } finally {
-      btn.disabled = false; btn.textContent = "🚀 Publish Test Live";
-    }
-  }
-
-  async function saveGroupMembers() {
-    const raw = document.getElementById("adminMembersInput").value;
-    const names = raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
-    const btn = document.getElementById("saveMembersBtn");
-    const msg = document.getElementById("membersStatusMsg");
-    btn.disabled = true; btn.textContent = "⏳ Saving Members...";
-
-    try {
-      const res = await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "saveStudents", pin: verifiedAdminPin, students: names }),
-        redirect: "follow"
-      });
-      const data = await res.json();
-      if (data.status === "success") {
-        SFX.finish(); needsHomeRefresh = true;
-        msg.style.color = "#16a34a";
-        msg.textContent = data.count > 0
-          ? `✅ ${data.count} Group Members saved! (Kam/Zyada kabhi bhi kar sakte hain)`
-          : "✅ List cleared (Open name input enabled).";
-        await fetchHomeData(true);
-      } else throw new Error(data.message);
-    } catch (e) {
-      SFX.warn(); msg.style.color = "#dc2626"; msg.textContent = "❌ Error: " + e.message;
-    } finally {
-      btn.disabled = false; btn.textContent = "💾 Save Group Members";
-    }
-  }
-
-  function renderAdminManageList() {
-    const box = document.getElementById("adminManageList");
-    if (!allTests.length) { box.innerHTML = `<div style="font-size:13px; color:#64748b;">Abhi koi published test nahi hai.</div>`; return; }
-    box.innerHTML = "";
-    allTests.forEach(t => {
-      const row = document.createElement("div");
-      row.className = "admin-test-row";
-      row.innerHTML = `
-        <div>
-          <div style="font-size:13.5px; font-weight:700; color:#0f172a;">${esc(t.testName)}</div>
-          <div style="font-size:11.5px; color:#64748b;">${esc(t.subject)} • ${t.qCount} Qs • ⏱ ${t.defaultMin}m • ${esc(cleanIndianDate(t.createdAt))}</div>
-        </div>
-        <button class="btn" style="padding:6px 10px; background:#fee2e2; color:#991b1b; font-size:12px;" onclick="deleteTestAdmin('${esc(t.testId)}', '${esc(t.testName)}')">🗑️ Delete</button>
-      `;
-      box.appendChild(row);
-    });
-  }
-
-  async function deleteTestAdmin(testId, testName) {
-    if (!confirm(`Kya aap "${testName}" ko list se hatana chahte hain?`)) return;
-    SFX.click();
-    try {
-      const res = await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "deleteTest", pin: verifiedAdminPin, testId }),
-        redirect: "follow"
-      });
-      const data = await res.json();
-      if (data.status === "success") {
-        try { localStorage.removeItem("mtb_qcache_v3_" + testId); } catch (e) {}
-        needsHomeRefresh = true;
-        await fetchHomeData(true);
-        renderAdminManageList();
-      } else alert("❌ " + data.message);
-    } catch (e) { alert("❌ Delete fail hua."); }
-  }
-
-  // TURBO BOOT
-  applyUILanguage();
-  const hadCache = loadHomeCacheInstant();
-  fetchHomeData(hadCache);
-</script>
-
-</body>
-</html>
-
+      const negTxt = t.negMark
